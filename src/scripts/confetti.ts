@@ -1,9 +1,9 @@
 import confetti from "canvas-confetti";
 import type { PersonBirthdayData } from "@/types";
 
-export function launchBirthdayConfetti(colors: string[] | null = null) {
+export function launchBirthdayConfetti(colors: string[] | null = null, particleCount: number = 150) {
     confetti({
-        particleCount: 150,
+        particleCount: particleCount,
         spread: 100,
         angle: 60,
         origin: { x: 0, y: 1 },
@@ -11,7 +11,7 @@ export function launchBirthdayConfetti(colors: string[] | null = null) {
     });
 
     confetti({
-        particleCount: 150,
+        particleCount: particleCount,
         spread: 100,
         angle: 120,
         origin: { x: 1, y: 1 },

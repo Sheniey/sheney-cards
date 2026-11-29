@@ -9,16 +9,27 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "test": "node --experimental-strip-types --test"
   },
   "dependencies": {
+    "@astrojs/react": "^5.0.7",
+    "@fontsource-variable/geist": "^5.3.0",
     "@tailwindcss/vite": "^4.3.0",
     "astro": "^6.4.4",
     "canvas-confetti": "^1.9.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "tailwind-animations": "^1.0.1",
-    "tailwindcss": "^4.3.0"
+    "tailwindcss": "^4.3.0",
+    "three": "^0.187.0"
   },
   "devDependencies": {
-    "@types/canvas-confetti": "^1.9.0"
+    "@astrojs/check": "^0.9.12",
+    "@types/canvas-confetti": "^1.9.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "typescript": "^6.0.3"
   }
 }

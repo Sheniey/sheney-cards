@@ -1,0 +1,86 @@
+---
+import '@/styles/global.css';
+import '@fontsource-variable/geist';
+import DafneExperience from '@/components/dafne/DafneExperience';
+import Kitchen from '@/components/dafne/Kitchen.astro';
+import type { PersonBirthdayData } from '@/types';
+
+const personData: PersonBirthdayData = {
+    id: 'dafne',
+    seo: { title: 'FC: Dafne ❤️' },
+    profile: {
+        name: 'Dafne',
+        firstName: 'Dafne Vianey',
+        lastName: 'Cervantes Dueñas',
+        bornDate: '2010-11-29T00:00:00',
+    },
+    social: {
+        instagram: 'https://www.instagram.com/d4fne2010/',
+        twitter: null,
+        facebook: null,
+        linkedin: null,
+        github: null,
+        website: null,
+    },
+    content: {
+        password: null,
+        message: '',
+        quotes: [],
+        phrases: [],
+    },
+    appearance: {
+        theme: {
+            backgroundColor: '#000000',
+            primaryColor: '#ff69b4',
+            secondaryColor: '#ffe4e1',
+            complementaryColor: ['#ff69b440', '#ff69b41f', '#ff69b4a6'],
+        },
+        decorations: null,
+    },
+    media: {
+        mainPhoto: {
+            title: 'dafne-zoom-in.png',
+            alt: 'Dafne mirando a la cámara.',
+            type: 'image/png',
+            style: '',
+        },
+        galleryPhotos: [],
+        songs: [],
+        mafia: null,
+    },
+};
+---
+
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>FC: Dafne ❤️</title>
+        <link rel="icon" href="/favicon.jpg" type="image/jpeg" />
+    </head>
+    <body>
+        <DafneExperience client:load>
+            <div slot="kitchen">
+                <Kitchen personData={personData} />
+            </div>
+        </DafneExperience>
+    </body>
+</html>
+
+<style is:global>
+    html,
+    body {
+        margin: 0;
+        width: 100%;
+        min-height: 100%;
+        background: #000;
+        font-family: 'Geist Variable', sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
+</style>

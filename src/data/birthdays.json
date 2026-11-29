@@ -369,5 +369,62 @@
             "songs": [],
             "mafia": null
         }
+    },
+    "dafne": {
+        "id": "dafne",
+        "seo": {
+            "title": "FC: Dafne ❤️"
+        },
+        "profile": {
+            "name": "Dafne",
+            "firstName": "Dafne Vianey",
+            "lastName": "Cervantes Dueñas",
+            "bornDate": "2010-11-29T00:00:00"
+        },
+        "social": {
+            "instagram": "https://www.instagram.com/d4fne2010/",
+            "twitter": null,
+            "facebook": null,
+            "linkedin": null,
+            "github": null,
+            "website": null
+        },
+        "content": {
+            "password": null,
+            "message": "",
+            "quotes": [],
+            "phrases": []
+        },
+        "appearance": {
+            "theme": {
+                "backgroundColor": "#000000",
+                "primaryColor": "#ff69b4",
+                "secondaryColor": "#ffe4e1",
+                "complementaryColor": [
+                    "#ff69b440",
+                    "#ff69b41f",
+                    "#ff69b4a6"
+                ]
+            },
+            "decorations": null
+        },
+        "media": {
+            "mainPhoto": {
+                "title": "dafne-zoom-in.png",
+                "alt": "Dafne mirando a la cámara.",
+                "type": "image/png",
+                "style": ""
+            },
+            "galleryPhotos": [],
+            "songs": [
+                {
+                    "title": "Say So",
+                    "filename": "say_so.mp3",
+                    "alt": "Canción de fondo",
+                    "type": "audio/mpeg"
+                }
+            ],
+            "mafia": null
+        }
     }
 }

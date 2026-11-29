@@ -4,7 +4,7 @@ import type { PersonBirthdayData } from '@/types';
 export interface LifeCountProps {
     personData: PersonBirthdayData;
     className?: string;
-    size?: 'mid' | 'large'
+    size?: 'mid' | 'large' | 'compact'
 }
 const { personData, className = '', size = 'mid' } = Astro.props as LifeCountProps;
 
@@ -36,7 +36,13 @@ const styles: Record<string, [string, string]> = {
 };
 ---
 
-<div class={`life-counter ${styles.container[0]} ${className}`.trim()} transition:name="counter" transition:animate="fade">
+<div
+    class={`life-counter ${size === 'compact' ? 'life-counter--compact' : ''} ${styles.container[0]} ${className}`.trim()}
+    role={size === 'compact' ? 'group' : undefined}
+    aria-label={size === 'compact' ? 'Tiempo vivido' : undefined}
+    transition:name="counter"
+    transition:animate="fade"
+>
     <div class={styles.item[0]} id="years-count" style={styles.item[1]}>
         <div class={`count-number ${styles.number[0]}`} style={styles.number[1]} id={ids.years}>
             0
@@ -185,6 +191,48 @@ Llevas:
 
         .count-number {
             font-size: 2.7rem !important;
+        }
+    }
+
+    .life-counter--compact {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: clamp(0.25rem, 0.8vw, 0.75rem);
+        width: 100%;
+        max-width: none;
+        margin: 0;
+    }
+
+    .life-counter--compact .count-number {
+        color: var(--life-compact-number-color, #111) !important;
+        font-size: clamp(1.2rem, 2.1vw, 2rem) !important;
+    }
+
+    .life-counter--compact .count-label {
+        color: var(--life-compact-label-color, #333) !important;
+        font-size: 0.7rem;
+        letter-spacing: 0.04em !important;
+        margin-top: 0.25rem;
+    }
+
+    @media (max-width: 900px) and (orientation: portrait) {
+        .life-counter--compact {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.55rem 0.75rem;
+        }
+
+        .life-counter--compact .count-number {
+            font-size: clamp(1.25rem, 5vw, 1.65rem) !important;
+        }
+    }
+
+    @media (max-width: 700px) and (orientation: landscape) {
+        .life-counter--compact {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.35rem 0.6rem;
+        }
+
+        .life-counter--compact .count-number {
+            font-size: clamp(1rem, 3.2vw, 1.25rem) !important;
         }
     }
 </style>

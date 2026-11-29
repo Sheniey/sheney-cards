@@ -5,8 +5,9 @@ import type { PersonBirthdayData } from '@/types';
 export interface MainPhotoProps {
     personData: PersonBirthdayData;
     className?: string;
+    size?: 'default' | 'compact';
 }
-const { personData, className = 'photo' } = Astro.props as MainPhotoProps;
+const { personData, className = 'photo', size = 'default' } = Astro.props as MainPhotoProps;
 
 const photoURL = media.getPersonPhotoURL(personData.id, personData.media.mainPhoto.title);
 ---
@@ -16,6 +17,7 @@ const photoURL = media.getPersonPhotoURL(personData.id, personData.media.mainPho
         class={`
             main-photo-frame
             ${className}
+            ${size === 'compact' ? 'main-photo-frame--compact' : ''}
         `}
         style={`
             --mphoto-primary-color: ${personData.appearance.theme.primaryColor};
@@ -32,6 +34,7 @@ const photoURL = media.getPersonPhotoURL(personData.id, personData.media.mainPho
                     href={personData.social.instagram}
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label={size === 'compact' ? `Instagram de ${personData.profile.firstName} ${personData.profile.lastName} (se abre en otra pestaña)` : undefined}
                 >
                     <img
                         src={photoURL}
@@ -91,6 +94,28 @@ const photoURL = media.getPersonPhotoURL(personData.id, personData.media.mainPho
         .main-photo-frame {
             width: 250px !important;
             height: 250px !important;
+        }
+    }
+
+    .main-photo-frame--compact {
+        width: var(--mphoto-compact-size, clamp(6rem, 11vw, 10rem)) !important;
+        height: var(--mphoto-compact-size, clamp(6rem, 11vw, 10rem)) !important;
+        border-width: 4px !important;
+        box-shadow: 0 0.5rem 1.5rem #00000024 !important;
+    }
+
+    .main-photo-frame--compact:focus-within {
+        outline: 3px solid #111;
+        outline-offset: 4px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .main-photo-frame--compact {
+            transition: none !important;
+        }
+
+        .main-photo-frame--compact:hover {
+            transform: none !important;
         }
     }
 </style>

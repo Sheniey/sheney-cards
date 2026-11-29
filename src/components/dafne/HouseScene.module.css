@@ -1,0 +1,634 @@
+.scene {
+  box-sizing: border-box;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto minmax(min(13rem, 28svh), 1fr) auto;
+  width: 100%;
+  height: 100%;
+  min-height: min(27rem, 60svh);
+  overflow: auto;
+  color: #242424;
+  background: radial-gradient(ellipse at 50% 43%, #fff 0%, #ffe4e1 66%, #ffc0cb 100%);
+  font-family: "Geist Variable", "Geist", sans-serif;
+}
+
+.scene *,
+.scene *::before,
+.scene *::after {
+  box-sizing: border-box;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(0.9rem, 2.2vh, 1.7rem) 14rem 0 clamp(1rem, 4vw, 3.5rem);
+}
+
+.headingCopy {
+  min-width: 0;
+}
+
+.heading h2 {
+  margin: 0;
+  color: #242424;
+  font-size: clamp(1.55rem, 3.4vw, 2.75rem);
+  font-weight: 750;
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+}
+
+.heading h2 span {
+  color: #db7093;
+}
+
+.guide {
+  max-width: 35rem;
+  margin: 0.5rem 0 0;
+  color: #333;
+  font-size: clamp(0.8rem, 1.2vw, 0.93rem);
+  line-height: 1.4;
+}
+
+.stage {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+
+.canvasContainer {
+  position: absolute;
+  inset: 0;
+}
+
+.canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.actorMarker {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  display: grid;
+  min-width: 44px;
+  min-height: 44px;
+  justify-items: center;
+  gap: 0.4rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  visibility: hidden;
+}
+
+.catMeow {
+  position: relative;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid #db7093;
+  border-radius: 0.8rem;
+  background: #fffaf8;
+  box-shadow: 0 0.3rem 0.9rem #752c4930;
+  color: #332326;
+  font-size: 0.8rem;
+  font-weight: 750;
+  line-height: 1.2;
+  opacity: 0;
+  transform: translateY(0.2rem) scale(0.96);
+  transition: opacity 180ms ease-out, transform 180ms ease-out;
+}
+
+.catMeow::after {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-right: 1px solid #db7093;
+  border-bottom: 1px solid #db7093;
+  background: #fffaf8;
+  content: "";
+  transform: translate(-50%, -55%) rotate(45deg);
+}
+
+.actorMarker[data-meow-visible="true"] .catMeow {
+  opacity: 1;
+  transform: none;
+}
+
+.actorName {
+  align-self: end;
+  padding: 0.25rem 0.5rem;
+  border-radius: 999px;
+  background: #343434cc;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.easterShortcut {
+  position: absolute;
+  z-index: 2;
+  top: 0.5rem;
+  right: 0.75rem;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid #db7093;
+  border-radius: 50%;
+  background: #fffaf8;
+  box-shadow: 0 0.25rem 0.8rem #752c4926;
+  color: #332326;
+  cursor: pointer;
+}
+
+.easterShortcut svg {
+  width: 1.3rem;
+  height: 1.3rem;
+  fill: currentColor;
+}
+
+.actorMarker:focus-visible,
+.easterShortcut:focus-visible,
+.easterDialog button:focus-visible,
+.easterDialog a:focus-visible {
+  outline: 3px solid #242424;
+  outline-offset: 3px;
+}
+
+.status {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  width: max-content;
+  max-width: min(90%, 22rem);
+  margin: 0;
+  padding: 0.8rem 1rem;
+  border: 1px solid #db7093;
+  border-radius: 0.8rem;
+  background: #fff;
+  color: #242424;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+
+.choices {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 54rem);
+  justify-self: center;
+  padding: 0 clamp(1rem, 4vw, 3.5rem) clamp(0.9rem, 2vh, 1.5rem);
+}
+
+.doorList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.doorButton {
+  display: flex;
+  min-width: 0;
+  min-height: 4.5rem;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid #db7093;
+  border-radius: 0.9rem;
+  background: #fff;
+  box-shadow: 0 0.22rem 0 #ffc0cb;
+  color: #242424;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  transition: background-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.doorButton:hover,
+.doorButton[data-highlighted="true"] {
+  background: #ffe4e1;
+  box-shadow: 0 0.3rem 0 #db7093;
+  transform: translateY(-0.08rem);
+}
+
+.doorButton:focus-visible {
+  outline: 3px solid #242424;
+  outline-offset: 3px;
+}
+
+.doorIcon {
+  position: relative;
+  display: block;
+  flex: 0 0 auto;
+  width: 2rem;
+  height: 2.55rem;
+  border: 2px solid #db7093;
+  background: #ffb6c1;
+  box-shadow: inset 0 0 0 3px #fff;
+}
+
+.doorIcon::after {
+  position: absolute;
+  top: 54%;
+  right: 0.38rem;
+  width: 0.24rem;
+  height: 0.24rem;
+  border-radius: 50%;
+  background: #333;
+  content: "";
+}
+
+.lowerDoorIcon {
+  border-radius: 1.1rem 1.1rem 0.15rem 0.15rem;
+}
+
+.upperDoorIcon {
+  border-radius: 0.25rem 0.25rem 0.1rem 0.1rem;
+  background: #ffc0cb;
+}
+
+.doorText {
+  display: grid;
+  min-width: 0;
+  gap: 0.2rem;
+}
+
+.doorText > span {
+  color: #444;
+  font-size: 0.69rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.doorText strong {
+  font-size: clamp(0.92rem, 1.4vw, 1.05rem);
+  font-weight: 750;
+  line-height: 1.15;
+}
+
+.flowers {
+  display: none;
+}
+
+.easterDialog {
+  position: fixed;
+  inset: 0;
+  width: min(calc(100% - 2rem), 32rem);
+  max-height: min(80dvh, 35rem);
+  margin: auto;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  overflow: auto;
+  border: 2px solid #db7093;
+  border-radius: 1.4rem;
+  color: #242424;
+  background: #fffaf8;
+  box-shadow: 0 1.5rem 4rem #32152055;
+}
+
+.easterDialog[open] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition: opacity 240ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 240ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.easterDialog::backdrop {
+  background: #29141db3;
+  opacity: 1;
+  transition: opacity 240ms ease-out;
+}
+
+@starting-style {
+  .easterDialog[open] {
+    opacity: 0;
+    transform: translateY(0.75rem) scale(0.97);
+  }
+
+  .easterDialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+.dialogHeading {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.dialogPortrait {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  background: #ffe4e1;
+  font-size: 1.7rem;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.easterDialog h3 {
+  margin: 0;
+  font-size: clamp(1.3rem, 3vw, 1.7rem);
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.dialogMessage {
+  margin: 1rem 0 1.25rem;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.dialogActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+
+.dialogActions button {
+  min-height: 44px;
+  padding: 0.6rem 1.2rem;
+  border: 1px solid #db7093;
+  border-radius: 999px;
+  color: #242424;
+  background: #ffc0cb;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.easterList {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 1.25rem;
+}
+
+.easterCard {
+  display: flex;
+  width: 100%;
+  min-height: 4.5rem;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #e8a0b6;
+  border-radius: 1rem;
+  background: #fff;
+  color: #242424;
+  font: inherit;
+  font-size: 0.94rem;
+  font-weight: 650;
+  line-height: 1.4;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.easterCard:hover {
+  background: #fff0ef;
+}
+
+.easterCard:active,
+.easterShortcut:active {
+  transform: scale(0.98);
+}
+
+.easterIcon {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  flex: none;
+  place-items: center;
+  border-radius: 0.75rem;
+  background: #ffe4e1;
+  font-size: 1.65rem;
+}
+
+@media (max-width: 599px) {
+  .heading {
+    padding-top: max(1.1rem, env(safe-area-inset-top));
+    padding-right: 4.5rem;
+    padding-left: 1rem;
+  }
+
+  .flowers {
+    position: absolute;
+    inset: auto 0 0;
+    display: block;
+    height: clamp(3.5rem, 9svh, 5.5rem);
+    background: url('/photos/dafne/flower-bed.svg') center bottom / cover no-repeat;
+    pointer-events: none;
+  }
+
+  .choices {
+    padding-bottom: calc(clamp(3.5rem, 9svh, 5.5rem) + 0.75rem);
+  }
+}
+
+@media (max-width: 430px) {
+  .doorList {
+    gap: 0.5rem;
+  }
+
+  .doorButton {
+    gap: 0.5rem;
+    padding: 0.55rem 0.6rem;
+  }
+
+  .doorIcon {
+    width: 1.65rem;
+    height: 2.2rem;
+  }
+
+  .doorText > span {
+    font-size: 0.62rem;
+  }
+
+}
+
+@media (min-width: 800px) and (min-height: 521px) {
+  .scene {
+    grid-template-columns: minmax(0, 62%) minmax(0, 38%);
+    grid-template-rows: 1fr auto auto 1fr;
+    overflow: hidden;
+  }
+
+  .stage {
+    grid-column: 1;
+    grid-row: 1 / 5;
+    align-self: center;
+    width: 100%;
+    height: min(76svh, 44rem);
+  }
+
+  .heading {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: end;
+    padding: 0 clamp(1.5rem, 4vw, 4rem) 1.25rem 0;
+  }
+
+  .choices {
+    grid-column: 2;
+    grid-row: 3;
+    align-self: start;
+    width: 100%;
+    padding: 0 clamp(1.5rem, 4vw, 4rem) 0 0;
+  }
+
+  .doorList {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-height: 520px) and (min-width: 600px) {
+  .scene {
+    grid-template-columns: minmax(0, 1fr) min(42%, 19rem);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .heading {
+    grid-column: 2;
+    grid-row: 1;
+    padding: 6rem 1rem 0 0;
+  }
+
+  .heading h2 {
+    font-size: clamp(1.35rem, 3.2vw, 1.8rem);
+  }
+
+  .guide {
+    font-size: 0.76rem;
+  }
+
+  .stage {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    min-height: min(12rem, 55svh);
+  }
+
+  .choices {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: center;
+    padding: 0.6rem 1rem 0.8rem 0;
+  }
+
+  .doorList {
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+  }
+
+  .doorButton {
+    min-height: 3.8rem;
+    padding: 0.4rem 0.7rem;
+  }
+
+  .doorIcon {
+    width: 1.55rem;
+    height: 2rem;
+  }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .flowers {
+    display: none;
+  }
+
+  .choices {
+    padding-bottom: 1rem;
+  }
+}
+
+@media (max-height: 520px) and (min-width: 450px) and (max-width: 599px),
+  (max-height: 375px) and (min-width: 600px) {
+  .scene {
+    grid-template-columns: minmax(0, 1fr) min(45%, 16rem);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .heading {
+    grid-column: 1;
+    grid-row: 1;
+    max-width: calc(100vw - 14rem);
+    padding: 0.65rem 0.3rem 0 1rem;
+  }
+
+  .heading h2 {
+    font-size: 1.35rem;
+  }
+
+  .guide {
+    font-size: 0.72rem;
+  }
+
+  .stage {
+    grid-column: 1;
+    grid-row: 2;
+    min-height: min(9rem, 45svh);
+  }
+
+  .choices {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: end;
+    padding: 0.5rem 1rem 0.8rem 0;
+  }
+
+  .doorList {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+
+  .doorButton {
+    min-height: 3.2rem;
+    padding: 0.35rem 0.6rem;
+  }
+
+  .doorIcon {
+    width: 1.4rem;
+    height: 1.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doorButton,
+  .easterCard,
+  .catMeow,
+  .easterDialog[open],
+  .easterDialog::backdrop {
+    transition: none;
+  }
+
+  .doorButton:hover,
+  .doorButton[data-highlighted="true"] {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .doorButton {
+    border: 2px solid ButtonText;
+  }
+
+  .doorButton:focus-visible {
+    outline-color: Highlight;
+  }
+}

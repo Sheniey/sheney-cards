@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 150">
+  <defs>
+    <g id="rose">
+      <path d="M0 0C-2-26 1-50 0-76" fill="none" stroke="#719b76" stroke-width="4" stroke-linecap="round"/>
+      <path d="M0-29c-18 0-25-10-28-19 15-1 25 4 28 15M0-43c16-1 23-10 26-19-14-1-23 4-26 15" fill="#8fbb8d"/>
+      <circle cy="-84" r="18" fill="#e97399"/>
+      <circle cx="-10" cy="-87" r="11" fill="#f697ae"/>
+      <circle cx="10" cy="-87" r="11" fill="#f697ae"/>
+      <circle cy="-96" r="11" fill="#ffb5c3"/>
+      <path d="M-9-82c1-11 18-13 20-3 1 7-7 11-13 8-5-3-3-8 1-9" fill="none" stroke="#c9517c" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g id="tulip">
+      <path d="M0 0c0-25-1-49 0-74" fill="none" stroke="#719b76" stroke-width="4" stroke-linecap="round"/>
+      <path d="M0-21c-16-2-25-15-26-31 13 5 24 15 26 27M0-35c15-3 22-13 24-27C11-56 2-47 0-39" fill="#92bd90"/>
+      <path d="M-15-91c3 7 8 10 15 4 7 6 12 3 15-4l-2 17c-2 11-8 16-13 16s-11-5-13-16Z" fill="#ef829d"/>
+      <path d="M0-87v29c-5 0-9-4-10-12l-2-15c4 3 8 3 12-2Z" fill="#ffb7c3"/>
+    </g>
+    <g id="flower">
+      <path d="M0 0v-52" fill="none" stroke="#719b76" stroke-width="3" stroke-linecap="round"/>
+      <path d="M0-17c-11-1-16-8-19-15 10 1 16 5 19 12M0-26c10-1 16-7 19-14-10 0-16 5-19 11" fill="#a0c79a"/>
+      <g fill="#fff7ed">
+        <ellipse cy="-63" rx="5" ry="11"/>
+        <ellipse cy="-63" rx="5" ry="11" transform="rotate(60 0 -56)"/>
+        <ellipse cy="-63" rx="5" ry="11" transform="rotate(120 0 -56)"/>
+        <ellipse cy="-63" rx="5" ry="11" transform="rotate(180 0 -56)"/>
+        <ellipse cy="-63" rx="5" ry="11" transform="rotate(240 0 -56)"/>
+        <ellipse cy="-63" rx="5" ry="11" transform="rotate(300 0 -56)"/>
+      </g>
+      <circle cy="-56" r="5" fill="#efbb58"/>
+    </g>
+  </defs>
+  <path d="M0 139c90-12 170-9 249-2 88 8 166-8 254-4 93 4 173 12 262 3 95-9 172-10 263 1 61 7 119 6 172 1v12H0Z" fill="#d2dfbd"/>
+  <use href="#tulip" transform="translate(48 145) scale(.9)"/>
+  <use href="#flower" transform="translate(119 147) scale(.8)"/>
+  <use href="#rose" transform="translate(190 145) scale(1.05)"/>
+  <use href="#tulip" transform="translate(281 147) scale(.78)"/>
+  <use href="#flower" transform="translate(350 147) scale(.9)"/>
+  <use href="#rose" transform="translate(422 146) scale(.88)"/>
+  <use href="#tulip" transform="translate(506 146) scale(1.08)"/>
+  <use href="#flower" transform="translate(583 148) scale(.75)"/>
+  <use href="#rose" transform="translate(650 146) scale(1.1)"/>
+  <use href="#tulip" transform="translate(739 147) scale(.85)"/>
+  <use href="#flower" transform="translate(810 147) scale(.9)"/>
+  <use href="#rose" transform="translate(882 145) scale(.95)"/>
+  <use href="#tulip" transform="translate(968 147) scale(1.05)"/>
+  <use href="#flower" transform="translate(1045 147) scale(.8)"/>
+  <use href="#rose" transform="translate(1122 146) scale(1)"/>
+  <use href="#tulip" transform="translate(1180 148) scale(.8)"/>
+</svg>

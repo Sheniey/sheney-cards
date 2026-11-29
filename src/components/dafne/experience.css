@@ -1,0 +1,230 @@
+.dafne-experience {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    color: #151515;
+    background: #ffe4e1;
+    font-family: 'Geist Variable', sans-serif;
+}
+
+.dafne-stage,
+.dafne-room {
+    position: absolute;
+    inset: 0;
+}
+
+.dafne-room[hidden],
+.dafne-sound-control[hidden] {
+    display: none;
+}
+
+.dafne-room:not([hidden]) {
+    opacity: 1;
+    transition: opacity 360ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.dafne-room:not([hidden]) .dafne-kitchen__panel,
+.dafne-room:not([hidden]) .dafne-bedroom__bubble {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 500ms cubic-bezier(0.23, 1, 0.32, 1),
+        transform 500ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@starting-style {
+    .dafne-room:not([hidden]) {
+        opacity: 0;
+    }
+
+    .dafne-room:not([hidden]) .dafne-kitchen__panel,
+    .dafne-room:not([hidden]) .dafne-bedroom__bubble {
+        opacity: 0;
+        transform: translateY(2.5rem);
+    }
+}
+
+.dafne-room[data-leaving="true"] {
+    pointer-events: none;
+    opacity: 0;
+    transition-duration: 300ms;
+}
+
+.dafne-room[data-leaving="true"] .dafne-kitchen__panel,
+.dafne-room[data-leaving="true"] .dafne-bedroom__bubble {
+    opacity: 0;
+    transform: translateY(2.5rem);
+    transition-duration: 300ms;
+}
+
+.dafne-flower-bed {
+    display: none;
+}
+
+.dafne-sound-control {
+    position: absolute;
+    z-index: 40;
+    top: max(1rem, env(safe-area-inset-top));
+    right: max(1rem, env(safe-area-inset-right));
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.4rem;
+}
+
+.dafne-sound-button,
+.dafne-back,
+.dafne-house-fallback button {
+    min-height: 44px;
+    border: 1px solid #ffb6c1;
+    border-radius: 999px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 650;
+    transition: transform 160ms ease-out, background-color 160ms ease-out;
+}
+
+.dafne-sound-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    padding: 0;
+    color: #ffe4e1;
+    background: #151515;
+}
+
+.dafne-sound-button svg {
+    width: 1.15rem;
+    height: 1.15rem;
+    flex: none;
+}
+
+.dafne-sound-error {
+    max-width: 13rem;
+    margin: 0;
+    padding: 0.35rem 0.6rem;
+    border-radius: 0.5rem;
+    color: #fff;
+    background: #151515;
+    font-size: 0.75rem;
+    text-align: right;
+}
+
+.dafne-back {
+    position: absolute;
+    z-index: 10;
+    top: max(1rem, env(safe-area-inset-top));
+    left: max(1rem, env(safe-area-inset-left));
+    padding: 0.55rem 0.9rem;
+    color: #151515;
+    background: #ffe4e1;
+}
+
+.dafne-back span {
+    margin-right: 0.2rem;
+}
+
+.dafne-house-loading,
+.dafne-house-fallback {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin: 0;
+    padding: 2rem;
+    text-align: center;
+    background: #ffe4e1;
+}
+
+.dafne-house-fallback h1,
+.dafne-house-fallback p {
+    margin: 0;
+}
+
+.dafne-house-fallback__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.dafne-house-fallback button {
+    padding: 0.65rem 1rem;
+    color: #151515;
+    background: #ffb6c1;
+}
+
+.dafne-sound-button:focus-visible,
+.dafne-back:focus-visible,
+.dafne-house-fallback button:focus-visible {
+    outline: 3px solid #151515;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 7px #ffe4e1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .dafne-sound-button:hover,
+    .dafne-back:hover,
+    .dafne-house-fallback button:hover {
+        transform: translateY(-2px);
+    }
+}
+
+@media (max-width: 420px) {
+    .dafne-sound-button,
+    .dafne-back {
+        font-size: 0.72rem;
+    }
+
+    .dafne-sound-control {
+        top: max(0.65rem, env(safe-area-inset-top));
+        right: max(0.65rem, env(safe-area-inset-right));
+    }
+
+    .dafne-back {
+        top: max(0.65rem, env(safe-area-inset-top));
+        left: max(0.65rem, env(safe-area-inset-left));
+    }
+}
+
+@media (max-width: 900px) and (orientation: portrait) {
+    .dafne-flower-bed {
+        display: block;
+        width: 100%;
+        height: clamp(4.5rem, 10vh, 6rem);
+        flex: none;
+        margin-top: auto;
+        background: url('/photos/dafne/flower-bed.svg') center bottom / cover no-repeat;
+        pointer-events: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dafne-room:not([hidden]),
+    .dafne-room:not([hidden]) .dafne-kitchen__panel,
+    .dafne-room:not([hidden]) .dafne-bedroom__bubble,
+    .dafne-room[data-leaving="true"],
+    .dafne-room[data-leaving="true"] .dafne-kitchen__panel,
+    .dafne-room[data-leaving="true"] .dafne-bedroom__bubble {
+        transition: none;
+    }
+
+    .dafne-sound-button,
+    .dafne-back,
+    .dafne-house-fallback button {
+        transition: none;
+    }
+
+    .dafne-sound-button:hover,
+    .dafne-back:hover,
+    .dafne-house-fallback button:hover {
+        transform: none;
+    }
+}
+

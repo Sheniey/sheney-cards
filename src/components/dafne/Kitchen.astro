@@ -1,0 +1,178 @@
+---
+import MainPhoto from '../MainPhoto.astro';
+import LifeCount from '../LifeCount.astro';
+import type { PersonBirthdayData } from '@/types';
+
+interface Props {
+    personData: PersonBirthdayData;
+}
+
+const { personData } = Astro.props;
+---
+
+<section class="dafne-kitchen" aria-labelledby="dafne-kitchen-name">
+    <img
+        class="dafne-kitchen__scene"
+        src="/photos/dafne/hello-kitty-house-kitchen.png"
+        alt=""
+        width="588"
+        height="330"
+        decoding="async"
+    />
+
+    <div class="dafne-kitchen__panel">
+        <div class="dafne-kitchen__portrait">
+            <MainPhoto personData={personData} size="compact" />
+        </div>
+
+        <div class="dafne-kitchen__content">
+            <p class="dafne-kitchen__eyebrow">Hoy celebramos a</p>
+            <h2 id="dafne-kitchen-name">
+                <span>{personData.profile.firstName}</span>
+                <span>{personData.profile.lastName}</span>
+            </h2>
+            <p class="dafne-kitchen__subtitle">¡Felicidades, has sobrevivido!</p>
+            <LifeCount personData={personData} size="compact" />
+        </div>
+    </div>
+    <div class="dafne-flower-bed" aria-hidden="true"></div>
+</section>
+
+<style>
+    .dafne-kitchen {
+        --mphoto-compact-size: clamp(5.5rem, 10vw, 9.5rem);
+        position: relative;
+        isolation: isolate;
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        padding: 4.5rem 3% 4.5rem 0;
+        overflow: auto;
+        background: #ffe4e1;
+        color: #111;
+    }
+
+    .dafne-kitchen__scene {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .dafne-kitchen__panel {
+        box-sizing: border-box;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: center;
+        gap: clamp(0.75rem, 1.7vw, 1.75rem);
+        width: min(55vw, 52rem);
+        padding: clamp(1rem, 2vw, 2rem);
+        border: 2px solid #ff69b4;
+        border-radius: 1.5rem;
+        background: #fff;
+        box-shadow: 0 0.75rem 2rem #00000030;
+    }
+
+    .dafne-kitchen__portrait,
+    .dafne-kitchen__content {
+        min-width: 0;
+    }
+
+    .dafne-kitchen__content {
+        text-align: center;
+    }
+
+    .dafne-kitchen__eyebrow {
+        margin: 0 0 0.35rem;
+        color: #333;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+    }
+
+    h2 {
+        margin: 0;
+        font-size: clamp(1.35rem, 2.7vw, 2.75rem);
+        font-weight: 750;
+        line-height: 1.08;
+        overflow-wrap: anywhere;
+    }
+
+    h2 span {
+        display: block;
+    }
+
+    .dafne-kitchen__subtitle {
+        margin: 0.7rem 0 1.15rem;
+        color: #333;
+        font-size: clamp(0.9rem, 1.25vw, 1.1rem);
+        line-height: 1.3;
+    }
+
+    @media (max-width: 900px) and (orientation: portrait) {
+        .dafne-kitchen {
+            --mphoto-compact-size: clamp(5rem, 22vw, 7rem);
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 0;
+        }
+
+        .dafne-kitchen__scene {
+            position: relative;
+            z-index: 0;
+            flex: none;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 588 / 330;
+            object-fit: contain;
+        }
+
+        .dafne-kitchen__panel {
+            position: relative;
+            z-index: 1;
+            grid-template-columns: minmax(0, 1fr);
+            flex: none;
+            gap: 0.65rem;
+            width: min(calc(100% - 2rem), 32rem);
+            margin-top: clamp(1.25rem, 3vh, 1.75rem);
+            padding: 1rem;
+        }
+
+        h2 {
+            font-size: clamp(1.3rem, 5.2vw, 1.8rem);
+        }
+
+        .dafne-kitchen__subtitle {
+            margin: 0.45rem 0 0.8rem;
+        }
+    }
+
+    @media (max-height: 480px) and (orientation: landscape) {
+        .dafne-kitchen {
+            --mphoto-compact-size: clamp(4rem, 10vw, 5.5rem);
+            padding-block: 1rem;
+        }
+
+        .dafne-kitchen__panel {
+            gap: 0.65rem;
+            padding: 0.75rem;
+        }
+
+        h2 {
+            font-size: clamp(1.15rem, 2.5vw, 1.6rem);
+        }
+
+        .dafne-kitchen__subtitle {
+            margin: 0.35rem 0 0.6rem;
+        }
+    }
+</style>
