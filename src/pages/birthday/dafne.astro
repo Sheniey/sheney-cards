@@ -2,6 +2,7 @@
 import '@/styles/global.css';
 import '@fontsource-variable/geist';
 import DafneExperience from '@/components/dafne/DafneExperience';
+import Metadata from '@/components/Metadata.astro';
 import Kitchen from '@/components/dafne/Kitchen.astro';
 import type { PersonBirthdayData } from '@/types';
 
@@ -54,10 +55,17 @@ const personData: PersonBirthdayData = {
 <!DOCTYPE html>
 <html lang="es">
     <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>FC: Dafne ❤️</title>
-        <link rel="icon" href="/favicon.jpg" type="image/jpeg" />
+        <Metadata
+            title={personData.seo.title}
+            personId={personData.id}
+            name={`${personData.profile.firstName} ${personData.profile.lastName}`}
+            message={personData.content.message}
+            theme={{
+                backgroundColor: personData.appearance.theme.backgroundColor,
+                primaryColor: personData.appearance.theme.primaryColor,
+                secondaryColor: personData.appearance.theme.secondaryColor,
+            }}
+        />
     </head>
     <body>
         <DafneExperience client:load>
